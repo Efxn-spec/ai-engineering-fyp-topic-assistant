@@ -1,75 +1,56 @@
-\# FYPAdvisor — AI FYP Topic Recommendation Assistant
-
-
+# FYPAdvisor — AI FYP Topic Recommendation Assistant
 
 > Recommends feasible Final Year Project (FYP) topics and answers project scoping questions for undergraduate students, grounded in official university FYP handbooks and thesis guidelines.
 
-
-
-\## Problem Statement
+## Problem Statement
 
 Undergraduate students entering their final year often struggle to select viable, appropriately scoped Final Year Project (FYP) topics that align with both their technical skills and official university thesis requirements. At the same time, supervisors and coordinators have limited availability to repeatedly explain basic scoping rules, while official guidelines and past project references are scattered across separate PDFs and portals. AI engineering enables a 24/7 document-grounded assistant that combines retrieval and guardrails to recommend compliant project ideas based on approved institutional documents.
 
+## Evidence of the Problem
 
+- Official FYP scoping rules, thesis title constraints, and synopsis formats are distributed across multiple separate university handbooks and faculty web portals (Source: Faculty of Computing PSM Materials, https://comp.utm.my/psm/psm-materials/).
 
-\## Evidence of the Problem
+- Students frequently propose titles that violate institutional formatting and scope requirements—such as exceeding the 15-word limit or using redundant phrases—leading to proposal revisions and delays (Source: UTM Thesis Manual Section 1.5.1, https://research.utm.my/wp-content/uploads/sites/25/2018/08/manual_thesis_2015.pdf).
 
-\- Official FYP scoping rules, thesis title constraints, and synopsis formats are distributed across multiple separate university handbooks and faculty web portals (Source: Faculty of Computing PSM Materials, https://comp.utm.my/psm/psm-materials/).
+## Initial Related Work / Existing Approaches
 
-\- Students frequently propose titles that violate institutional formatting and scope requirements—such as exceeding the 15-word limit or using redundant phrases—leading to proposal revisions and delays (Source: UTM Thesis Manual Section 1.5.1, https://research.utm.my/wp-content/uploads/sites/25/2018/08/manual\_thesis\_2015.pdf).
+- **Human FYP supervisor consultation** (Source: University PSM Supervision Guidelines, https://comp.utm.my/psm/psm-materials/) — Provides tailored mentorship, but is constrained by staff availability and scheduling bottlenecks.
 
+- **Static university FYP handbooks and repositories** (Source: Official University Thesis Manual & FYP Portals, https://mech.utm.my/fyp/fyp-report/) — Authoritative and accurate, but fragmented across multiple documents and difficult to search interactively by student interest.
 
+- **General-purpose AI assistants** (Source: OpenAI ChatGPT, https://chat.openai.com) — Flexible for brainstorming ideas, but not grounded in official university FYP handbooks, grading rubrics, or supervisor profiles.
 
-\## Initial Related Work / Existing Approaches
-
-\- \*\*Human FYP supervisor consultation\*\* (Source: University PSM Supervision Guidelines, https://comp.utm.my/psm/psm-materials/) — Provides tailored mentorship, but is constrained by staff availability and scheduling bottlenecks.
-
-\- \*\*Static university FYP handbooks and repositories\*\* (Source: Official University Thesis Manual \& FYP Portals, https://mech.utm.my/fyp/fyp-report/) — Authoritative and accurate, but fragmented across multiple documents and difficult to search interactively by student interest.
-
-\- \*\*General-purpose AI assistants\*\* (Source: OpenAI ChatGPT, https://chat.openai.com) — Flexible for brainstorming ideas, but not grounded in official university FYP handbooks, grading rubrics, or supervisor profiles.
-
-
-
-\## Engineering Gap / Limitation
+## Engineering Gap / Limitation
 
 Existing approaches are fragmented across static university documents, depend heavily on limited staff consultation hours, or rely on general-purpose AI chatbots that do not ground topic recommendations in approved institutional FYP guidelines.
 
+## Project Objectives
 
+- O1: To design a document-grounded AI FYP topic recommendation solution based on official university FYP handbooks and guidelines.
 
-\## Project Objectives
+- O2: To develop the proposed solution with document retrieval and appropriate input/output guardrails.
 
-\- O1: To design a document-grounded AI FYP topic recommendation solution based on official university FYP handbooks and guidelines.
+- O3: To evaluate the solution in terms of answer quality, groundedness, latency, and safety.
 
-\- O2: To develop the proposed solution with document retrieval and appropriate input/output guardrails.
-
-\- O3: To evaluate the solution in terms of answer quality, groundedness, latency, and safety.
-
-
-
-\## Target Users
+## Target Users
 
 Third- and final-year undergraduate students preparing their Final Year Project (FYP) topic proposals.
 
+## Data Sources
 
+- UTM Thesis Manual PDF — https://research.utm.my/wp-content/uploads/sites/25/2018/08/manual_thesis_2015.pdf
 
-\## Data Sources
+- Faculty of Computing PSM (Final Year Project) Guidelines & Materials — https://comp.utm.my/psm/psm-materials/
 
-\- UTM Thesis Manual PDF — https://research.utm.my/wp-content/uploads/sites/25/2018/08/manual\_thesis\_2015.pdf
+- Faculty FYP Report Guidelines & Templates — https://mech.utm.my/fyp/fyp-report/
 
-\- Faculty of Computing PSM (Final Year Project) Guidelines \& Materials — https://comp.utm.my/psm/psm-materials/
-
-\- Faculty FYP Report Guidelines \& Templates — https://mech.utm.my/fyp/fyp-report/
-
-
-
-\## Weekly Progress
+## Weekly Progress
 
 | Week | Focus | Deliverable | Status |
 |------|-------|-------------|--------|
 | W1 | System map + project scope | README + [docs/week1_project_scope.md](docs/week1_project_scope.md) | ✅ |
 | W2 | Requirements, evaluation criteria, V1 architecture | [requirements](docs/week2_requirements.md), [evaluation criteria](docs/week2_evaluation_criteria.md), [architecture](docs/week2_architecture_v1.png), [decisions](docs/week2_architecture_decisions.md) | ✅ |
 | W3 | Data engineering: V1 data pipeline, lineage | [notebook](notebooks/week3_pipeline.ipynb), [data inventory](docs/week3_data_inventory.md), [pipeline diagram](docs/week3_pipeline_diagram.png), [pipeline decisions](docs/week3_pipeline_decisions.md), [prepared data](data/processed/prepared_text.jsonl), [lineage manifest](data/week3_manifest.json), [pipeline run](data/pipeline_v1/documents/) | ✅ |
-
 
 ## Week 3 — V1 Data Pipeline (Pathway A: PDF/TXT)
 
